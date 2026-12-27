@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits: Усі зірки Першого моря</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#050814',
+                            900: '#0a0f24',
+                            800: '#111836',
+                            700: '#1c264f',
+                        },
+                        neon: {
+                            cyan: '#00f0ff',
+                            gold: '#ffd700',
+                            purple: '#b026ff',
+                            pink: '#ff2a85',
+                            green: '#00ff9d'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.35)',
+                        'neon-gold': '0 0 15px rgba(255, 215, 0, 0.35)',
+                        'neon-purple': '0 0 15px rgba(176, 38, 255, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Космічний фон із м'яким неоновим сяйвом */
+        body {
+            background-color: #050814;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(176, 38, 255, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(255, 215, 0, 0.06) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
+        /* Скляний ефект для карток */
+        .glass-card {
+            background: rgba(17, 24, 54, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.25);
+        }
+        .glass-card.completed {
+            border-color: rgba(0, 255, 157, 0.5);
+            background: rgba(10, 35, 35, 0.7);
+        }
+        /* Кастомний скролбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c264f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-neon-cyan selection:text-space-950">
+
+    <!-- Навігаційна панель -->
+    <header class="sticky top-0 z-40 bg-space-950/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="text-2xl group-hover:scale-110 transition-transform">🌟</span>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-neon-cyan via-white to-neon-gold bg-clip-text text-transparent">
+                    Blox Fruits • Перше море
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#catalog" class="hover:text-neon-cyan transition-colors">Каталог і Чек-лист</a>
+                <a href="#tips" class="hover:text-neon-gold transition-colors">Поради й Перехід у 2 море</a>
+                <span id="nav-badge" class="px-3 py-1 rounded-full bg-space-800 border border-neon-cyan/40 text-neon-cyan font-bold text-xs shadow-neon-cyan">
+                    0 / 0 зірок
+                </span>
+            </nav>
+            <!-- Мобільний бейдж прогресу -->
+            <div class="md:hidden">
+                <span id="nav-badge-mobile" class="px-2.5 py-1 rounded-full bg-space-800 border border-neon-cyan/40 text-neon-cyan font-bold text-xs">
+                    0/0 ⭐
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="flex-grow">
+        <!-- Hero-секція з прогресом -->
+        <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-space-800/90 border border-neon-purple/50 text-neon-purple text-xs sm:text-sm font-semibold mb-6 shadow-neon-purple">
+                    <span>🌊 Рівні 1 – 700</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-neon-purple animate-pulse"></span>
+                    <span>Повний інтерактивний гайд</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight">
+                    Як отримати <span class="bg-gradient-to-r from-neon-gold via-amber-300 to-yellow-500 bg-clip-text text-transparent">всі зірки</span> у Blox Fruits
+                    <span class="block text-2xl sm:text-3xl lg:text-4xl mt-2 text-neon-cyan font-extrabold">Перше море</span>
+                </h1>
+                
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Твоя особиста мапа досягнень, найкращих бойових стилів, легендарних мечів, здібностей та топових фруктів. Відмічай отримані предмети, зберігай прогрес автоматично та підготуйся до Другого моря!
+                </p>
+
+                <!-- Панель загального прогресу -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-left border border-white/10 shadow-2xl">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-1">Твій прогрес колекціонера</p>
+                            <div class="flex items-baseline gap-2">
+                                <span id="progress-count" class="text-3xl sm:text-4xl font-black text-white">0</span>
+                                <span id="progress-total" class="text-lg text-slate-400 font-semibold">з 22 зірок зібрано</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="progress-percent" class="text-2xl sm:text-3xl font-black text-neon-gold">0%</span>
+                            <button id="reset-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-semibold transition-all active:scale-95">
+                                Скинути прогрес
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Прогрес-бар -->
+                    <div class="w-full h-4 bg-space-950 rounded-full overflow-hidden border border-white/10 p-0.5">
+                        <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-gold transition-all duration-500 ease-out" style="width: 0%;"></div>
+                    </div>
+                    
+                    <p id="progress-rank" class="mt-3 text-sm text-slate-300 font-medium flex items-center gap-2">
+                        <span>⚓</span> Початківець Першого моря — час вирушати на перші острови!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція каталогу та фільтрів -->
+        <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <!-- Панель пошуку та фільтрів -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                <!-- Категорії -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold transition-all bg-neon-cyan text-space-950 shadow-neon-cyan">
+                        Усі
+                    </button>
+                    <button data-category="styles" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-space-800 text-slate-300 hover:bg-space-700 border border-white/10">
+                        🥊 Стилі
+                    </button>
+                    <button data-category="swords" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-space-800 text-slate-300 hover:bg-space-700 border border-white/10">
+                        ⚔️ Мечі
+                    </button>
+                    <button data-category="accessories" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-space-800 text-slate-300 hover:bg-space-700 border border-white/10">
+                        👑 Аксесуари
+                    </button>
+                    <button data-category="abilities" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-space-800 text-slate-300 hover:bg-space-700 border border-white/10">
+                        ✨ Здібності
+                    </button>
+                    <button data-category="fruits" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-space-800 text-slate-300 hover:bg-space-700 border border-white/10">
+                        🍎 Фрукти
+                    </button>
+                </div>
+
+                <!-- Поле пошуку -->
+                <div class="relative w-full lg:w-72">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+                    <input id="search-input" type="text" placeholder="Пошук предмета чи острова..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-space-950/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-all">
+                </div>
+            </div>
+
+            <!-- Сітка карток -->
+            <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Картки генеруються динамічно через JavaScript -->
+            </div>
+
+            <!-- Повідомлення, якщо нічого не знайдено -->
+            <div id="empty-state" class="hidden text-center py-16 glass-card rounded-3xl">
+                <p class="text-5xl mb-4">🧭</p>
+                <h3 class="text-xl font-bold text-white mb-2">Нічого не знайдено</h3>
+                <p class="text-slate-400 text-sm">Спробуй змінити пошуковий запит або обрати іншу категорію.</p>
+            </div>
+        </section>
+
+        <!-- Секція порад та переходу в Друге море -->
+        <section id="tips" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl sm:text-4xl font-black mb-3">
+                    🚀 Швидка прокачка та <span class="text-neon-gold">перехід у Друге море</span>
+                </h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Головні секрети, як найшвидше досягти 700 рівня та відкрити доступ до нового океану пригод.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Блок 1: Поради з фарму -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-neon-cyan/25">
+                    <h3 class="text-xl font-bold text-neon-cyan mb-5 flex items-center gap-2">
+                        <span>⚡</span> Топ-поради для прокачки (1–700 рівні)
+                    </h3>
+                    <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+                        <li class="flex gap-3">
+                            <span class="text-neon-gold font-bold shrink-0">01.</span>
+                            <span><strong class="text-white">Обери стихійний (Elemental) фрукт:</strong> Light, Ice або Magma роблять тебе невразливим до звичайних NPC нижчого рівня.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-neon-gold font-bold shrink-0">02.</span>
+                            <span><strong class="text-white">Правильно качай характеристики:</strong> Основна увага на <em>Blox Fruit</em> (якщо фармиш фруктом), <em>Melee</em> (енергія + урон) та <em>Defense</em> (здоров'я). Не розпиляйся на мечі та пістолети одночасно.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-neon-gold font-bold shrink-0">03.</span>
+                            <span><strong class="text-white">Використовуй коди на 2x EXP:</strong> Активуй бонус досвіду саме тоді, коли збираєшся активно виконувати квести без пауз.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-neon-gold font-bold shrink-0">04.</span>
+                            <span><strong class="text-white">Купи Aura (Buso Haki) та Sky Jump:</strong> Ці здібності у Крижаному селі (Frozen Village) критично необхідні для комфортного бою та пересування.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Блок 2: Квест на Друге море -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-neon-gold/30">
+                    <h3 class="text-xl font-bold text-neon-gold mb-5 flex items-center gap-2">
+                        <span>🗝️</span> Покроковий квест у Друге море (700 рівень)
+                    </h3>
+                    <ol class="space-y-4 text-sm sm:text-base text-slate-300">
+                        <li class="flex gap-3">
+                            <span class="w-7 h-7 rounded-full bg-neon-gold/20 text-neon-gold font-bold flex items-center justify-center shrink-0 text-sm">1</span>
+                            <span>Досягни <strong class="text-white">700 рівня</strong> та вирушай на острів <strong class="text-white">В'язниця (Prison)</strong>.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-7 h-7 rounded-full bg-neon-gold/20 text-neon-gold font-bold flex items-center justify-center shrink-0 text-sm">2</span>
+                            <span>Поговори з NPC <strong class="text-white">Військовий Детектив (Military Detective)</strong>, щоб отримати Ключ від Крижаних дверей.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-7 h-7 rounded-full bg-neon-gold/20 text-neon-gold font-bold flex items-center justify-center shrink-0 text-sm">3</span>
+                            <span>Прямуй до <strong class="text-white">Крижаного села (Frozen Village)</strong>, знайди печеру з учителем здібностей і відкрий ключем зачинені дерев'яні двері.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-7 h-7 rounded-full bg-neon-gold/20 text-neon-gold font-bold flex items-center justify-center shrink-0 text-sm">4</span>
+                            <span>Переможи боса <strong class="text-white">Крижаного Адмірала (Ice Admiral)</strong>, повернись до Детектива, а потім у <strong class="text-white">Центральне місто (Middle Town)</strong> до NPC <strong class="text-white">Досвідчений Капітан (Experienced Captain)</strong> — він переправить тебе у Друге море!</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="border-t border-white/10 bg-space-950/90 py-8 px-4 text-center text-sm text-slate-400">
+        <div class="max-w-7xl mx-auto">
+            <p class="mb-1">Створено для фанатів <span class="text-neon-cyan font-semibold">Blox Fruits</span> українською мовою 🇺🇦</p>
+            <p class="text-xs text-slate-500">Твій прогрес автоматично зберігається у браузері (localStorage). Натисни «Скинути прогрес», щоб почати заново.</p>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно підтвердження скидання прогресу (замість confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full border border-rose-500/40 text-center shadow-2xl">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="text-xl font-bold text-white mb-2">Скинути весь прогрес?</h3>
+            <p class="text-sm text-slate-300 mb-6">Усі відмічені зірки та галочки у чек-листі буде очищено. Цю дію неможливо скасувати.</p>
+            <div class="flex gap-3 justify-center">
+                <button id="cancel-reset" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-space-800 hover:bg-space-700 text-slate-200 font-semibold text-sm transition-colors">
+                    Скасувати
+                </button>
+                <button id="confirm-reset" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition-colors">
+                    Так, скинути
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Дані всіх зірок / предметів Першого моря
+        const ITEMS = [
+            // 1. Бойові стилі
+            {
+                id: 'style-dark-step',
+                category: 'styles',
+                categoryLabel: 'Бойовий стиль',
+                icon: '🔥',
+                name: 'Dark Step',
+                rarity: 'Звичайний',
+                rarityColor: 'text-slate-300 bg-slate-500/20 border-slate-400/30',
+                price: '150 000 Белі',
+                guide: 'Купується в Піратському селі (Pirate Village) у вчителя Dark Step, який стоїть біля стіни праворуч від головного причалу.'
+            },
+            {
+                id: 'style-electric',
+                category: 'styles',
+                categoryLabel: 'Бойовий стиль',
+                icon: '⚡',
+                name: 'Electric',
+                rarity: 'Незвичайний',
+                rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/30',
+                price: '500 000 Белі',
+                guide: 'Шукай NPC Mad Scientist у Небесних землях (Skylands) — він схований у закутку біля скель на першому поверсі острова.'
+            },
+            {
+                id: 'style-water-kung-fu',
+                category: 'styles',
+                categoryLabel: 'Бойовий стиль',
+                icon: '💧',
+                name: 'Water Kung Fu',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-blue-300 bg-blue-500/20 border-blue-400/30',
+                price: '750 000 Белі',
+                guide: 'Найкращий стиль для фарму в Першому морі. Продається у Підводному місті (Underwater City) в прихованій кімнаті за стіною праворуч.'
+            },
+
+            // 2. Найкращі мечі
+            {
+                id: 'sword-saber',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '🗡️',
+                name: 'Saber (квест Шанкса)',
+                rarity: 'Легендарний',
+                rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+                price: 'Дроп (100%)',
+                guide: 'Для гравців 200+ рівня: натисни 5 зелених кнопок у Джунглях, візьми смолоскип, спали двері в Пустелі, наповни чашу в Крижаному селі, допоможи Сильному Чоловіку в Піратському селі та переможи Saber Expert.'
+            },
+            {
+                id: 'sword-bisento',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '🔱',
+                name: 'Bisento',
+                rarity: 'Легендарний',
+                rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+                price: '1 000 000 Белі',
+                guide: 'Продається у продавця легендарних мечів (Master Sword Dealer) на верхній частині острова Небесних земель (Skylands).'
+            },
+            {
+                id: 'sword-pole-1',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '⚡',
+                name: 'Pole (1st Form)',
+                rarity: 'Легендарний',
+                rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+                price: 'Дроп (рідкісний)',
+                guide: 'Випадає з шансом близько 5% із боса Thunder God, який знаходиться на вершині Верхніх Небесних земель (Upper Skylands).'
+            },
+            {
+                id: 'sword-trident',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '🧜',
+                name: 'Trident',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-purple-300 bg-purple-500/20 border-purple-400/30',
+                price: 'Дроп з боса',
+                guide: 'Перемагай боса Fishman Lord (рівень 425) у Підводному місті (Underwater City), поки меч не випаде.'
+            },
+            {
+                id: 'sword-dual-katana',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '⚔️',
+                name: 'Dual Katana',
+                rarity: 'Незвичайний',
+                rarityColor: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/30',
+                price: '12 000 Белі',
+                guide: 'Чудовий стартовий меч. Купується у зброяра (Sword Dealer) у Піратському селі або Центральному місті.'
+            },
+            {
+                id: 'sword-pipe',
+                category: 'swords',
+                categoryLabel: 'Меч',
+                icon: '🔧',
+                name: 'Pipe',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-sky-300 bg-sky-500/20 border-sky-400/30',
+                price: '100 000 Белі',
+                guide: 'Продається у продавця мечів у Крижаному селі (Frozen Village). Дає хороший контроль натовпу.'
+            },
+
+            // 3. Аксесуари
+            {
+                id: 'acc-cool-shades',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '😎',
+                name: 'Cool Shades',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-purple-300 bg-purple-500/20 border-purple-400/30',
+                price: 'Дроп з боса',
+                guide: 'Один із найкращих аксесуарів Першого моря. Випадає з боса Cyborg (рівень 675) на острові Фонтан (Fountain City).'
+            },
+            {
+                id: 'acc-black-cape',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '🧥',
+                name: 'Black Cape',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-slate-200 bg-slate-600/30 border-slate-400/40',
+                price: '50 000 Белі',
+                guide: 'Дає +100 HP, +100 енергії та +5% до всього урону. Купується у NPC Parlus у Морській фортеці (Marine Fortress) у прихованій вежі.'
+            },
+            {
+                id: 'acc-tomoe-ring',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '💍',
+                name: 'Tomoe Ring',
+                rarity: 'Незвичайний',
+                rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/30',
+                price: '500 000 Белі',
+                guide: 'Підвищує урон від Blox Fruits на 10%. Продається у NPC Yoshi в Небесних землях (Skylands).'
+            },
+            {
+                id: 'acc-swordsman-hat',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '🎩',
+                name: 'Swordsman Hat',
+                rarity: 'Незвичайний',
+                rarityColor: 'text-amber-200 bg-amber-500/20 border-amber-400/30',
+                price: '150 000 Белі',
+                guide: 'Дає +10% урону мечами. Купується у NPC Hasan у Пустелі (Desert) біля пірамід.'
+            },
+            {
+                id: 'acc-pink-coat',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '🩷',
+                name: 'Pink Coat',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-pink-300 bg-pink-500/20 border-pink-400/40',
+                price: 'Дроп з боса',
+                guide: 'Випадає з боса Swan (рівень 240) у В’язниці (Prison). Дає +200 HP та +10% урону пістолетами.'
+            },
+            {
+                id: 'acc-marine-cap',
+                category: 'accessories',
+                categoryLabel: 'Аксесуар',
+                icon: '🧢',
+                name: 'Marine Cap',
+                rarity: 'Звичайний',
+                rarityColor: 'text-blue-200 bg-blue-500/20 border-blue-400/30',
+                price: 'Нагорода за PvP',
+                guide: 'Автоматично отримується, коли ти граєш за Морську піхоту (Marines) і набираєш 250 000 Honor.'
+            },
+
+            // 4. Секрети та Здібності
+            {
+                id: 'ab-sky-jump',
+                category: 'abilities',
+                categoryLabel: 'Здібність',
+                icon: '☁️',
+                name: 'Sky Jump (Geppo)',
+                rarity: 'Обов’язкова',
+                rarityColor: 'text-sky-300 bg-sky-500/20 border-sky-400/40',
+                price: '10 000 Белі',
+                guide: 'Дозволяє стрибати в повітрі. Купується у Ability Teacher у печері в Крижаному селі (Frozen Village).'
+            },
+            {
+                id: 'ab-aura',
+                category: 'abilities',
+                categoryLabel: 'Здібність',
+                icon: '🛡️',
+                name: 'Aura (Buso Haki)',
+                rarity: 'Обов’язкова',
+                rarityColor: 'text-purple-300 bg-purple-500/20 border-purple-400/40',
+                price: '25 000 Белі',
+                guide: 'Підвищує урон і дозволяє бити ворогів зі стихійними фруктами. Продається у того ж Ability Teacher у Крижаному селі.'
+            },
+            {
+                id: 'ab-flash-step',
+                category: 'abilities',
+                categoryLabel: 'Здібність',
+                icon: '💨',
+                name: 'Flash Step (Soru)',
+                rarity: 'Обов’язкова',
+                rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40',
+                price: '100 000 Белі',
+                guide: 'Миттєвий телепорт на коротку відстань. Купується у Ability Teacher у печері Крижаного села.'
+            },
+            {
+                id: 'ab-instinct',
+                category: 'abilities',
+                categoryLabel: 'Секретна здібність',
+                icon: '👁️',
+                name: 'Instinct (Observation Haki)',
+                rarity: 'Легендарна',
+                rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+                price: '750 000 Белі',
+                guide: 'Потрібен 300+ рівень та завершений квест Шанкса (Saber). Іди на вершину Верхніх Небесних земель до храму NPC Instinct Teacher.'
+            },
+
+            // 5. Топові фрукти для фарму
+            {
+                id: 'fruit-light',
+                category: 'fruits',
+                categoryLabel: 'Фрукт (Elemental)',
+                icon: '✨',
+                name: 'Light',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-yellow-300 bg-yellow-500/20 border-yellow-400/40',
+                price: '650 000 Белі',
+                guide: 'Король фарму в Першому морі! Має вбудований спис-меч та найшвидший політ між островами. Лови у Blox Fruit Dealer або в Гачі.'
+            },
+            {
+                id: 'fruit-magma',
+                category: 'fruits',
+                categoryLabel: 'Фрукт (Elemental)',
+                icon: '🌋',
+                name: 'Magma',
+                rarity: 'Рідкісний',
+                rarityColor: 'text-orange-300 bg-orange-500/20 border-orange-400/40',
+                price: '850 000 Белі',
+                guide: 'Найвищий урон у Першому морі та повний імунітет від слабких NPC. Ідеальний для швидкого знищення босів.'
+            },
+            {
+                id: 'fruit-ice',
+                category: 'fruits',
+                categoryLabel: 'Фрукт (Elemental)',
+                icon: '❄️',
+                name: 'Ice',
+                rarity: 'Незвичайний',
+                rarityColor: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40',
+                price: '350 000 Белі',
+                guide: 'Має безкоштовний тризуб-меч, заморозку ворогів та вміння ходити по воді. Доступний за ціною у магазині фруктів.'
+            },
+            {
+                id: 'fruit-buddha',
+                category: 'fruits',
+                categoryLabel: 'Фрукт (Beast)',
+                icon: '🟡',
+                name: 'Buddha',
+                rarity: 'Легендарний',
+                rarityColor: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+                price: '1 200 000 Белі',
+                guide: 'Збільшує тебе в розмірах і дає величезну дальність ударів бойовими стилями та мечами. Найкраща інвестиція на майбутнє!'
+            }
+        ];
+
+        const STORAGE_KEY = 'blox_fruits_first_sea_stars_v1';
+        let completedIds = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // Завантаження прогресу з localStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    completedIds = JSON.parse(saved);
+                    if (!Array.isArray(completedIds)) completedIds = [];
+                }
+            } catch (e) {
+                completedIds = [];
+            }
+        }
+
+        // Збереження прогресу в localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
+            } catch (e) {
+                console.warn('Не вдалося зберегти прогрес:', e);
+            }
+        }
+
+        // Перемикання стану картки
+        function toggleItem(id) {
+            if (completedIds.includes(id)) {
+                completedIds = completedIds.filter(itemId => itemId !== id);
+            } else {
+                completedIds.push(id);
+            }
+            saveProgress();
+            updateProgressUI();
+            renderCards();
+        }
+
+        // Оновлення прогрес-бару та ранга
+        function updateProgressUI() {
+            const total = ITEMS.length;
+            const done = completedIds.length;
+            const percent = Math.round((done / total) * 100);
+
+            document.getElementById('progress-count').textContent = done;
+            document.getElementById('progress-total').textContent = `з ${total} зірок зібрано`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('nav-badge').textContent = `${done} / ${total} зірок`;
+            document.getElementById('nav-badge-mobile').textContent = `${done}/${total} ⭐`;
+
+            const rankEl = document.getElementById('progress-rank');
+            if (percent === 100) {
+                rankEl.innerHTML = '<span>👑</span> Легенда Першого моря! Ти зібрав абсолютно всі зірки!';
+            } else if (percent >= 75) {
+                rankEl.innerHTML = '<span>🔥</span> Майстер океану! Ти повністю готовий до Другого моря!';
+            } else if (percent >= 40) {
+                rankEl.innerHTML = '<span>⚔️</span> Досвідчений пірат! Чудовий прогрес, продовжуй у тому ж дусі.';
+            } else if (percent > 0) {
+                rankEl.innerHTML = '<span>🧭</span> Дослідник Першого моря — перші трофеї вже твої!';
+            } else {
+                rankEl.innerHTML = '<span>⚓</span> Початківець Першого моря — час вирушати на перші острови!';
+            }
+        }
+
+        // Рендер карток із урахуванням фільтра та пошуку
+        function renderCards() {
+            const grid = document.getElementById('cards-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            const filtered = ITEMS.filter(item => {
+                const matchCategory = activeCategory === 'all' || item.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q || 
+                    item.name.toLowerCase().includes(q) || 
+                    item.guide.toLowerCase().includes(q) ||
+                    item.categoryLabel.toLowerCase().includes(q);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isDone = completedIds.includes(item.id);
+                return `
+                    <article onclick="toggleItem('${item.id}')" 
+                        class="glass-card ${isDone ? 'completed' : ''} rounded-2xl p-5 flex flex-col justify-between cursor-pointer select-none group">
+                        <div>
+                            <!-- Верхній рядок: іконка + чекбокс -->
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-space-950/80 border border-white/10 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                        ${item.icon}
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-medium text-slate-400 block">${item.categoryLabel}</span>
+                                        <h3 class="text-lg font-extrabold ${isDone ? 'text-neon-green' : 'text-white'} leading-tight">
+                                            ${item.name}
+                                        </h3>
+                                    </div>
+                                </div>
+                                
+                                <!-- Інтерактивний чекбокс-зірка -->
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all border ${
+                                    isDone 
+                                        ? 'bg-neon-green text-space-950 border-neon-green shadow-[0_0_12px_rgba(0,255,157,0.5)]' 
+                                        : 'bg-space-950/80 text-slate-500 border-white/20 group-hover:border-neon-cyan'
+                                }">
+                                    ${isDone ? '✓' : '☆'}
+                                </div>
+                            </div>
+
+                            <!-- Бейджі рідкості та ціни -->
+                            <div class="flex flex-wrap items-center gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${item.rarityColor}">
+                                    ${item.rarity}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-neon-gold/10 text-neon-gold border border-neon-gold/30">
+                                    💰 ${item.price}
+                                </span>
+                            </div>
+
+                            <!-- Інструкція -->
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                <span class="text-slate-400 font-semibold">Як отримати:</span> ${item.guide}
+                            </p>
+                        </div>
+
+                        <!-- Нижній статус -->
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold">
+                            <span class="${isDone ? 'text-neon-green' : 'text-slate-400 group-hover:text-neon-cyan transition-colors'}">
+                                ${isDone ? '★ Отримано (натисни, щоб зняти)' : '☆ Натисни, щоб відмітити зірку'}
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Налаштування фільтрів
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-neon-cyan', 'text-space-950', 'shadow-neon-cyan', 'font-bold');
+                    b.classList.add('bg-space-800', 'text-slate-300', 'font-semibold', 'border', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-neon-cyan', 'text-space-950', 'shadow-neon-cyan', 'font-bold');
+                btn.classList.remove('bg-space-800', 'text-slate-300', 'font-semibold', 'border', 'border-white/10');
+
+                activeCategory = btn.getAttribute('data-category');
+                renderCards();
+            });
+        });
+
+        // Пошук
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderCards();
+        });
+
+        // Модальне вікно скидання прогресу
+        const resetModal = document.getElementById('reset-modal');
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+        document.getElementById('cancel-reset').addEventListener('click', () => {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+        document.getElementById('confirm-reset').addEventListener('click', () => {
+            completedIds = [];
+            saveProgress();
+            updateProgressUI();
+            renderCards();
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+
+        // Ініціалізація при завантаженні сторінки
+        loadProgress();
+        updateProgressUI();
+        renderCards();
+    </script>
+</body>
+</html>
